@@ -13,8 +13,8 @@
   --width: 1160px;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-body { margin: 0; color: var(--ink); background: var(--paper); font-family: Inter, "Segoe UI", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; overflow-x: clip; color: var(--ink); background: var(--paper); font-family: Inter, "Segoe UI", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
 body.dialog-open { overflow: hidden; }
 a { color: inherit; text-decoration: none; }
 button, input, textarea { font: inherit; }
@@ -75,7 +75,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .scroll-mouse { width: 16px; height: 23px; border: 1px solid #777c94; border-radius: 10px; position: relative; }
 .scroll-mouse::after { content: ""; position: absolute; top: 4px; left: 6px; width: 2px; height: 4px; border-radius: 2px; background: var(--mint); animation: scrollDot 1.4s infinite; }
 @keyframes scrollDot { 0% { opacity: 0; transform: translateY(0); } 35% { opacity: 1; } 100% { opacity: 0; transform: translateY(7px); } }
-
 .section-pad { padding-block: 112px; }
 .services { background: var(--paper); }
 .section-intro { display: flex; align-items: end; justify-content: space-between; gap: 50px; margin-bottom: 48px; }
@@ -185,6 +184,23 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .js .reveal { opacity: 0; transform: translateY(20px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1); }
 .js .reveal.is-visible { opacity: 1; transform: none; }
 .js .portfolio-card.is-hidden { display: none; }
+.experience-section { background: var(--paper); }
+.experience-intro { margin-bottom: 42px; }
+.experience-list { display: grid; gap: 13px; }
+.experience-card { position: relative; display: grid; grid-template-columns: 190px minmax(0,1fr); gap: 38px; padding: 29px 64px 29px 28px; border: 1px solid var(--line); border-radius: var(--radius); background: white; transition: transform .24s, border-color .24s, box-shadow .24s; }
+.experience-card:hover { transform: translateY(-3px); border-color: #d7d2ff; box-shadow: 0 16px 38px rgba(37,34,87,.06); }
+.experience-period { padding-top: 3px; }
+.experience-period > p { margin: 0; color: var(--violet-deep); font-size: 11px; font-weight: 750; letter-spacing: .04em; }
+.experience-current { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 10px; padding: 6px 9px; border-radius: 99px; color: #355a47; background: #e7f8ee; font-size: 9px; font-weight: 750; text-transform: uppercase; letter-spacing: .08em; }
+.experience-current span { width: 6px; height: 6px; border-radius: 50%; background: #48a66f; }
+.experience-company { margin: 0 0 6px; color: var(--violet-deep); font-size: 10px; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+.experience-company span { color: #9093a3; font-weight: 550; letter-spacing: .02em; }
+.experience-content h3 { margin: 0; font-size: 18px; letter-spacing: -.035em; }
+.experience-content h3 > span { margin-left: 5px; color: #7d8193; font-size: 12px; font-weight: 550; letter-spacing: 0; }
+.experience-content ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 24px; margin: 18px 0 0; padding: 0; list-style: none; }
+.experience-content li { position: relative; padding-left: 15px; color: var(--muted); font-size: 11px; line-height: 1.75; }
+.experience-content li::before { position: absolute; top: .65em; left: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--violet); content: ""; }
+.experience-index { position: absolute; top: 28px; right: 27px; color: #a6a8b7; font-size: 10px; letter-spacing: .1em; }
 @media (max-width: 980px) {
   .main-container { width: min(var(--width), calc(100% - 48px)); }
   .hero-grid { min-height: 600px; grid-template-columns: 1fr .9fr; gap: 20px; }
@@ -194,6 +210,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .service-note { min-height: 185px; grid-column: 1 / -1; }
   .journey-grid { gap: 50px; }
   .contact-grid { gap: 48px; }
+  .experience-card { grid-template-columns: 155px minmax(0,1fr); gap: 24px; padding-left: 23px; }
 }
 @media (max-width: 760px) {
   .main-container { width: min(var(--width), calc(100% - 40px)); }
@@ -224,6 +241,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .intro-note { max-width: 500px; }
   .journey-grid, .contact-grid { grid-template-columns: 1fr; gap: 42px; }
   .timeline { max-width: 600px; }
+  .experience-content ul { gap: 9px 16px; }
 }
 @media (max-width: 540px) {
   .main-container { width: calc(100% - 36px); }
@@ -256,6 +274,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .preview-button { opacity: 1; transform: none; }
   .portfolio-heading h3 { font-size: 18px; }
   .timeline { padding: 23px 20px; }
+  .experience-list { gap: 12px; }
+  .experience-card { grid-template-columns: 1fr; gap: 13px; padding: 22px 40px 22px 19px; }
+  .experience-index { top: 22px; right: 18px; }
+  .experience-content h3 { font-size: 17px; }
+  .experience-content h3 > span { display: block; margin: 4px 0 0; }
+  .experience-content ul { grid-template-columns: 1fr; margin-top: 14px; }
+  .experience-content li { font-size: 12px; }
   .contact-form { grid-template-columns: 1fr; padding: 20px; }
   .contact-form label, .contact-form input, .contact-form textarea { grid-column: 1; }
   .footer-inner { min-height: 150px; flex-wrap: wrap; justify-content: space-between; padding-block: 22px; }
