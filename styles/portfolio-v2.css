@@ -202,6 +202,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .experience-content ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 24px; margin: 18px 0 0; padding: 0; list-style: none; }
 .experience-content li { position: relative; padding-left: 15px; color: var(--muted); font-size: 11px; line-height: 1.75; }
 .experience-content li::before { position: absolute; top: .65em; left: 0; width: 5px; height: 5px; border-radius: 50%; background: var(--violet); content: ""; }
+.experience-link { display: inline-flex; gap: 6px; margin-top: 18px; color: var(--violet-deep); font-size: 12px; font-weight: 700; }
+.experience-link:hover, .experience-link:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 .experience-index { position: absolute; top: 28px; right: 27px; color: #a6a8b7; font-size: 10px; letter-spacing: .1em; }
 @media (max-width: 980px) {
   .main-container { width: min(var(--width), calc(100% - 48px)); }
